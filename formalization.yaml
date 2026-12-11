@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 176: two cubic finite forcing bounds"
+  description: >-
+    The second-moment proof in Formal Conjectures PR #6758 yields a finite
+    forcing length 50 k^3 for discrepancy at least 2 when k >= 2, and length
+    4 ceil(2/(1-c^2))^2 k^3 for discrepancy at least c sqrt(k) when
+    0 <= c < 1 and k >= 1.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B25"]
+sources:
+  - title: "Erdős Problems, Problem 176"
+    id: "https://www.erdosproblems.com/176"
+    type: "web post"
+    relationship: "background"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+  - title: "Formal Conjectures PR #6758, pinned source"
+    id: "https://github.com/AItoBit/formal-conjectures/blob/2b1ef07d9933c5fb345194f1d5d9653481a740b9/FormalConjectures/ErdosProblems/176.lean"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+related_formalizations:
+  - id: "https://github.com/KitaKen1/erdos176-nk2-polynomial-bound-lean/blob/88be9174c1b85548fa48d2498ba907a9e80f04c7/erdos176_lean4web.lean#L1646-L1651"
+    relationship: "independent"
+    note: "Kenta Kitamura's distinct polynomial bound for threshold 2 and k >= 5."
+  - id: "https://github.com/KitaKen1/erdos176-nksqrtk-polynomial-bound-lean/blob/19b2ad31c81207613f7cfdaa68467d3dca98b3b7/Erdos176Lean/Sqrt.lean#L968-L974"
+    relationship: "independent"
+    note: "Kenta Kitamura's distinct polynomial bound at the full sqrt(k) threshold."
+status:
+  scope: "Only the direct forcing results from PR #6758. The proof does not treat c = 1, the proportional-threshold question, or the exact computation variants."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "Extracted the public Lean proofs and updated eight deprecated lemma-name occurrences to their compatible equivalents."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud computer"
+      prompting_notes: "Preserve the original direct forcing statements and proof bodies."
+  spend_usd: "not tracked"
+  notes: "Original PR reports AI assistance without identifying the model. ChatGPT prepared the packaging, not the original mathematics."
+fidelity:
+  divergences: "No change to the forcing definition or theorem types. Open statements, infimum convention, and derived corollaries are omitted."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Review on the original PR concerned placement. Both modules compiled locally with the pinned toolchain; Solution emits no warnings. Both target declarations have only the three standard axioms. No independent human proof review or Palomar preflight is claimed."
+alignment:
+  namespace: "Erdos176"
+  statements:
+    - source: "Formal Conjectures PR #6758, apProp_two"
+      lean: "Erdos176.apProp_two"
+      module: "Solution"
+      status: "proved"
+      note: "Same k >= 2 and interval length 50 k^3."
+    - source: "Formal Conjectures PR #6758, apProp_sqrt"
+      lean: "Erdos176.apProp_sqrt"
+      module: "Solution"
+      status: "proved"
+      note: "Same 0 <= c < 1, k >= 1 and exact ceiling expression."
+acknowledgements: "The Formal Conjectures Authors, Erdős, Lean and Mathlib."
